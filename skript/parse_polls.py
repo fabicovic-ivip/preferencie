@@ -639,6 +639,33 @@ EXTRA = [
  dict(agency="SCIO", d1=D("2026-11-19"), d2=D("2026-11-24"), sample="1,036", typ="poll",
       vals=dict(psdem=21.25, smer=16.12, rep=11.36, olano=10.13, hlas=8.06,
                 sas=8.06, kdh=6.35, sr=3.17, ali=3.05, sns=2.08, zl=1.22, ku=1.10)),
+ # AKO november 2026 — primarny zdroj PDF tlacovej spravy
+ # ako.sk/wp-content/uploads/2026/12/ag.AKO_VOLEBNE-PREF-NOVEMBER-2026-tlacova-sprava-final.pdf
+ # POZOR na cestu: PDF je nahrate v priecinku /2026/12/, nie /2026/11/ (vyslo 1. 12.).
+ # Zber 18.-28. 11. 2026, telefonicky (CATI), n = 1 000, exkluzivne pre JOJ 24.
+ # Vlna vysla az 1. 12., teda s mesiacnym meskanim oproti zvyku — dva behy ju hladali
+ # marne, lebo na titulke ako.sk este nebola.
+ # TRETIA agentura (po Ipsose a SCIO), ktora meria koaliciu PS + Demokrati ako JEDEN
+ # subjekt — 24,2 ide do `psdem`, `ps` a `dem` zostavaju prazdne. V oktobrovom stlpci
+ # PDF su PS (19,1) a Demokrati (5,1) este zvlast.
+ # Kontrola 1: 14 poloziek tabulky scita presne 100,0 %. Bez Prava na pravdu (2,0, ide
+ # cez PRAVDA) a bez dvoch poloziek bez vlastneho stlpca — Bratia Slovenska 0,3
+ # a "Ostatne strany" 0,9 — scitaju vals 96,8 % -> `oth` sa dopocita presne na 1,2.
+ # Kontrola 2: PDF ma porovnavaci stlpec OKTOBER 2026 a sedi s riadkom AKO 2026-10-28
+ # v datasete VO VSETKYCH 14 POLOZKACH: PS 19,1 · Demokrati 5,1 · Smer 16,6 · Rep 10,4 ·
+ # Slovensko 9,9 · SaS 8,6 · Hlas 8,2 · KDH 7,3 · SNS 4,5 · Ali 4,4 · SR 2,1 ·
+ # Pravda 2,9 · LSNS 0,5 · ostatne 3,3. Silnejsiu kontrolu 2 sa ziskat neda.
+ # MANDATY V PDF NESEDIA s vlastnymi percentami AKO — zapisane su 46 pre koaliciu
+ # (30 Smer · 18 Rep · 15 Slovensko · 14 SaS · 14 Hlas · 13 KDH, spolu 150), ale strany
+ # nad kvorom scitaju 85,2 a 24,2/85,2*150 = 42,6, teda ~43. Ostatnych sest kresiel
+ # sedi na desatinu, odchylka je len pri koalicii. Dashboard si mandaty rata sam, takze
+ # na data to nema vplyv — pri tomto riadku vsak ukaze ~43, nie 46 z tlacovej spravy.
+ # Zapisane do QA_report.md ako chyba na strane AKO, nie nasa.
+ # Rozpad rozhodnutosti ide cez TURNOUT_AKO (rozhodnuti 69,3 %, nerozhodnuti 16,9 %,
+ # nesli by 10,8 %, odmietli 3,0 % — spolu presne 100,0).
+ dict(agency="AKO", d1=D("2026-11-18"), d2=D("2026-11-28"), sample="1,000", typ="poll",
+      vals=dict(psdem=24.2, smer=17.2, rep=10.7, olano=8.7, sas=8.4, hlas=8.1,
+                kdh=7.9, sns=4.4, ali=3.6, sr=3.1, lsns=0.5)),
  # ---------------------------------------------------------------------------
  # IXACTLY pre TV Markizu — NOVA AGENTURA v datasete (zaradena 23. 11. 2026).
  # Ixactly, s.r.o., Bratislava, clen ESOMAR, vlastne call centrum; analytik
@@ -825,6 +852,7 @@ TURNOUT_AKO = {
  "2026-08-14": dict(nerozhodnuti=22.2, nesli_by=5.8,  odmietli=3.4),
  "2026-09-21": dict(nerozhodnuti=14.6, nesli_by=11.1, odmietli=1.3),
  "2026-10-28": dict(nerozhodnuti=19.1, nesli_by=9.1,  odmietli=5.0),
+ "2026-11-28": dict(nerozhodnuti=16.9, nesli_by=10.8, odmietli=3.0),
 }
 
 # NMS — deklarovaná volebná účasť, kľúč = rok-mesiac konca zberu
@@ -911,6 +939,7 @@ PRAVDA = {
  ("SCIO","2026-03-31"):1.66, ("SCIO","2026-05-11"):2.67, ("SCIO","2026-06-04"):1.81,
  ("SCIO","2026-07-13"):2.97, ("SCIO","2026-09-03"):3.95, ("SCIO","2026-09-30"):2.90,
  ("SCIO","2026-11-24"):3.05,
+ ("AKO","2026-11-28"):2.0,
 }
 
 def apply_pravda(recs):
@@ -975,7 +1004,7 @@ PARTY_META = {
  "oth":  ("Iné", "#c8c8c8"),
 }
 
-VERZIA = "2026-12-01.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
+VERZIA = "2026-12-01.2"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
 
 
 # ---------------- Koalícia PS + Demokrati ----------------

@@ -1,5 +1,5 @@
 {
- "verzia": "2026-12-01.1",
+ "verzia": "2026-12-01.2",
  "meta": {
   "smer": {
    "name": "Smer-SD",
@@ -9067,6 +9067,33 @@
    "ku": 1.1,
    "oth": 5.0,
    "pravda": 3.05,
+   "psdem_merane": 1
+  },
+  {
+   "agency": "AKO",
+   "start": "2026-11-18",
+   "end": "2026-11-28",
+   "mid": "2026-11-23",
+   "sample": "1,000",
+   "type": "poll",
+   "psdem": 24.2,
+   "smer": 17.2,
+   "rep": 10.7,
+   "olano": 8.7,
+   "sas": 8.4,
+   "hlas": 8.1,
+   "kdh": 7.9,
+   "sns": 4.4,
+   "ali": 3.6,
+   "sr": 3.1,
+   "lsns": 0.5,
+   "oth": 1.2,
+   "pravda": 2.0,
+   "nerozhodnuti": 16.9,
+   "nesli_by": 10.8,
+   "odmietli": 3.0,
+   "ucast": 69.3,
+   "ucast_typ": "rozhodnuti",
    "psdem_merane": 1
   }
  ]
