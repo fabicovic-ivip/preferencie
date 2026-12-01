@@ -609,6 +609,36 @@ EXTRA = [
  dict(agency="Focus", d1=D("2026-11-16"), d2=D("2026-11-24"), sample="1,013", typ="poll",
       vals=dict(psdem=22.2, smer=17.3, rep=11.2, olano=10.4, hlas=8.8, sas=6.6,
                 kdh=6.1, ali=4.4, sns=3.3, sr=2.9, zl=1.4)),
+ # SCIO november 2026 — primarny zdroj agenturascio.sk, clanok "Novy prieskum SCIO:
+ # PS s Demokratmi by vyhrali volby..." (publ. 27. 11. 2026). Zber 19.-24. 11. 2026,
+ # n = 1 036, model rozhodnutych volicov. Tato vlna ma cisla VYNIMOCNE aj v texte
+ # clanku, nielen v grafe — obe sa citali a su zhodne; graf
+ # agenturascio.sk/wp-content/uploads/2026/11/image0-3.jpeg (patricka "Zber dat
+ # prebiehal 19. - 24. novembra 2026", "Model rozhodnutych volicov, vzorka 1 036
+ # respondentov") odcitany v prehliadaci. Nezavisle potvrdene aj clankom topky.sk
+ # 9565607 (27. 11. 2026) — vsetkych 16 hodnot do stotiny rovnakych.
+ # PRVA vlna SCIO, ktora meria koaliciu PS + Demokrati ako JEDEN subjekt (21,25)
+ # -> ide do `psdem`, `ps` a `dem` zostavaju prazdne. Druha agentura po Ipsose.
+ # Prvykrat sa meria aj Taraba — Rozvoj Slovenska (2,56).
+ # Kontrola 1: 16 poloziek grafu scita presne 100,00 %. Bez Prava na pravdu (3,05,
+ # ide cez PRAVDA) a bez troch stran bez vlastneho stlpca — Taraba 2,56,
+ # Strana vidieka 1,34, Pcolinsky – Bratia Slovenska 1,10 — scitaju vals 91,95 %,
+ # takze `oth` sa dopocita presne na 5,00.
+ # Kontrola 2 — krizova kontrola mandatov: strany nad kvorom (koalicia 7 %, ostatne
+ # 5 %) scitaju 81,33. Mandaty z grafu aj textu clanku: koalicia 39 · Smer 30 ·
+ # Republika 21 · Slovensko 19 · Hlas 15 · SaS 15 · KDH 11 = 150. Blokove sucty
+ # z clanku sedia presne: PS+Dem+SaS+KDH = 65, Smer+Hlas+Republika = 66.
+ # (Vlastny prepocet najvacsimi zvyskami da Slovensko 18 / KDH 12 — zvysky 0,68 vs
+ # 0,71 su od seba 0,03, takze poradie sa prehodi uz pri nezaokruhlenych vstupoch;
+ # suhrn 150 aj oba blokove sucty sedia, kontrola teda presla.)
+ # Medzivlnove zmeny clanok cislami neuvadza, len slovne — vsetky styri sedia
+ # proti riadku SCIO 2026-09-30 v datasete: koalicia je nizsia nez sucet vtedajsich
+ # samostatnych preferencii (PS 17,03 + Dem 5,68 = 22,71 vs 21,25 teraz);
+ # SaS si polepsila (7,85 -> 8,06) a KDH tiez (5,43 -> 6,35); Republika
+ # (11,59 -> 11,36) a Slovensko (10,02 -> 10,13) drzia dvojciferny vysledok.
+ dict(agency="SCIO", d1=D("2026-11-19"), d2=D("2026-11-24"), sample="1,036", typ="poll",
+      vals=dict(psdem=21.25, smer=16.12, rep=11.36, olano=10.13, hlas=8.06,
+                sas=8.06, kdh=6.35, sr=3.17, ali=3.05, sns=2.08, zl=1.22, ku=1.10)),
  # ---------------------------------------------------------------------------
  # IXACTLY pre TV Markizu — NOVA AGENTURA v datasete (zaradena 23. 11. 2026).
  # Ixactly, s.r.o., Bratislava, clen ESOMAR, vlastne call centrum; analytik
@@ -880,6 +910,7 @@ PRAVDA = {
  ("SCIO","2025-12-17"):1.74, ("SCIO","2026-01-27"):2.85, ("SCIO","2026-02-24"):2.32,
  ("SCIO","2026-03-31"):1.66, ("SCIO","2026-05-11"):2.67, ("SCIO","2026-06-04"):1.81,
  ("SCIO","2026-07-13"):2.97, ("SCIO","2026-09-03"):3.95, ("SCIO","2026-09-30"):2.90,
+ ("SCIO","2026-11-24"):3.05,
 }
 
 def apply_pravda(recs):
@@ -944,7 +975,7 @@ PARTY_META = {
  "oth":  ("Iné", "#c8c8c8"),
 }
 
-VERZIA = "2026-11-26.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
+VERZIA = "2026-12-01.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
 
 
 # ---------------- Koalícia PS + Demokrati ----------------

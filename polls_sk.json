@@ -1,5 +1,5 @@
 {
- "verzia": "2026-11-26.1",
+ "verzia": "2026-12-01.1",
  "meta": {
   "smer": {
    "name": "Smer-SD",
@@ -9044,6 +9044,29 @@
    "nerozhodnuti": 14.5,
    "ucast": 74.6,
    "ucast_typ": "rozhodnuti",
+   "psdem_merane": 1
+  },
+  {
+   "agency": "SCIO",
+   "start": "2026-11-19",
+   "end": "2026-11-24",
+   "mid": "2026-11-21",
+   "sample": "1,036",
+   "type": "poll",
+   "psdem": 21.25,
+   "smer": 16.12,
+   "rep": 11.36,
+   "olano": 10.13,
+   "hlas": 8.06,
+   "sas": 8.06,
+   "kdh": 6.35,
+   "sr": 3.17,
+   "ali": 3.05,
+   "sns": 2.08,
+   "zl": 1.22,
+   "ku": 1.1,
+   "oth": 5.0,
+   "pravda": 3.05,
    "psdem_merane": 1
   }
  ]
