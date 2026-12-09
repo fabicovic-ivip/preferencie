@@ -722,6 +722,33 @@ EXTRA = [
  dict(agency="Ixactly", d1=D("2026-08-27"), d2=D("2026-09-02"), sample="1,000", typ="poll",
       vals=dict(ps=18.2, smer=18.1, rep=12.2, olano=9.7, hlas=9.1, sas=8.8,
                 dem=5.6, kdh=5.6, sr=4.4, sns=3.5, ali=2.1)),
+ # NMS december 2026 — zber 3.-7. 12. 2026, N = 1002, online.
+ # Zdroj: nms.global/sk/volebny-model-december-2026 (publ. 9. 12. 2026) a graf
+ # Flourish 31179984 ("Volebny model - Interval spolahlivosti"), podtitulok
+ # "N=1002, online prieskum, obdobie zberu 03. 12. - 07. 12. 2026".
+ # NMS po prvy raz meria PS a Demokratov ako JEDEN subjekt ("Progresivne Slovensko
+ # a Demokrati", 25,0 %) -> hodnota ide do `psdem`, `ps`/`dem` zostavaju prazdne
+ # (psdem_merane = 1). Stvrta agentura po Ipsose, Focuse a SCIO/AKO.
+ # Pozn. k nazvom: "Magyar Szovetseg" = ali, "Sme rodina a Sulikovci" = sr
+ # (NMS ich v tejto vlne meria spolu), "Strana vidieka" 0,4 ide do oth.
+ # Kontrola 1: 15 poloziek grafu scita 99,1 %; vals bez Prava na pravdu (3,4)
+ # scitaju 95,7 %.
+ # Kontrola 2 (medzimesacne zmeny uvadzane v grafe NMS vs. novembrovy riadok
+ # v datasete): Smer -1,5 (17,9 -> 16,4), Republika +0,5 (13,0 -> 13,5),
+ # Hlas +0,4 (7,4 -> 7,8), KDH +0,4 (5,0 -> 5,4), Pravo na pravdu +0,4
+ # (3,0 -> 3,4), Sme rodina -0,5 (2,3 -> 1,8), LSNS -0,4 (1,1 -> 0,7),
+ # psdem +0,9 (24,1 -> 25,0), ucast +2,0 (59,8 -> 61,8) — vsetko sedi presne.
+ # Pri Slovensku, SaS, Madarskej aliancii, Za ludi a SNS je rozdiel medzi
+ # uvadzanou zmenou a datasetom 0,1 p.b. (NMS zaokruhluje zmenu z nezaokruhlenych
+ # hodnot); smer zmeny sedi vsade. Novembrovy riadok datasetu bol pri tejto
+ # prilezitosti overeny proti vlastnemu grafu NMS (Flourish 30851792) a je
+ # s nim zhodny na desatinu pri vsetkych stranach.
+ # Krizova kontrola mandatov: strany nad kvorom scitaju 85,0; clanok uvadza
+ # PS a Demokrati 44, Smer 29, Republika 24, Slovensko 17, Hlas 14, SaS 13,
+ # KDH 9 — spolu 150.
+ dict(agency="NMS", d1=D("2026-12-03"), d2=D("2026-12-07"), sample="1,002", typ="poll",
+      vals=dict(psdem=25.0, smer=16.4, rep=13.5, olano=9.5, hlas=7.8, sas=7.4,
+                kdh=5.4, ali=3.8, zl=1.9, sr=1.8, sns=1.6, lsns=0.7, ku=0.5)),
 ]
 
 
@@ -866,6 +893,7 @@ TURNOUT_NMS = {
  "2026-07":60.8, "2026-08":59.7, "2026-09":61.0,
  "2026-10":58.7,  # "Deklarovana volebna ucast je na urovni 58,7 percenta" — clanok NMS 10/2026
  "2026-11":59.8,  # "Deklarovana volebna ucast je na urovni 59,8 percenta" — clanok NMS 11/2026
+ "2026-12":61.8,  # "Deklarovana volebna ucast je na urovni 61,8 percenta opravnenych volicov" — clanok NMS 12/2026
  # doplnené 28. 7. 2026 z primárnych článkov NMS:
  "2025-02":62.0,   # „Deklarovaná volebná účasť je na úrovni 62 %" — primárny článok NMS.
                    # Sekundárne zhrnutie uvádzalo 59,8; rozpor rozhodnutý v prospech NMS.
@@ -926,6 +954,7 @@ PRAVDA = {
  ("AKO","2026-10-28"):2.9, ("SANEP","2026-10-26"):1.6,
  ("Focus","2026-10-19"):2.7, ("Ipsos","2026-10-19"):3.3,
  ("NMS","2026-11-08"):3.0, ("Infostat","2026-11-06"):2.2,
+ ("NMS","2026-12-07"):3.4,
  ("Ipsos","2026-11-20"):2.4,
  ("SANEP","2026-11-20"):1.9, ("Focus","2026-11-24"):3.1,
  ("Ixactly","2026-04-22"):1.3, ("Ixactly","2026-08-01"):2.1,
@@ -1004,7 +1033,7 @@ PARTY_META = {
  "oth":  ("Iné", "#c8c8c8"),
 }
 
-VERZIA = "2026-12-01.2"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
+VERZIA = "2026-12-09.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
 
 
 # ---------------- Koalícia PS + Demokrati ----------------
