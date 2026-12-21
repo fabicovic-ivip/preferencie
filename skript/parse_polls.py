@@ -749,6 +749,43 @@ EXTRA = [
  dict(agency="NMS", d1=D("2026-12-03"), d2=D("2026-12-07"), sample="1,002", typ="poll",
       vals=dict(psdem=25.0, smer=16.4, rep=13.5, olano=9.5, hlas=7.8, sas=7.4,
                 kdh=5.4, ali=3.8, zl=1.9, sr=1.8, sns=1.6, lsns=0.7, ku=0.5)),
+ # Infostat december 2026 — PDF „Volebné preferencie – december 2026" (Centrum sociálnych
+ # výskumov pri Infostate), zber 7.–11. 12. 2026, CAPI, n = 1 007, kvótne reprezentatívna
+ # vzorka (pohlavie, vek, vzdelanie, národnosť, kraj). Zdroj: infostat.sk/csv/suhrnna-sprava
+ # /pdf/Volebne_preferencie_december_2026.pdf; nezávisle potvrdené topky.sk (článok 9584783,
+ # 18. 12. 2026) a hlavnespravy.sk (4623276) — obe uvádzajú rovnaké hodnoty.
+ # PRVÝ MERANÝ psdem pri Infostate: PDF uvádza „Progresívne Slovensko a Demokrati" ako
+ # jeden subjekt (21,2), preto psdem=21.2 a ps/dem ostávajú prázdne.
+ # Kontrola 1: menované strany sčitajú 99,8 % — v norme.
+ # Kontrola 2: PDF medzimesačné zmeny ani porovnávací stĺpec neuvádza. Proti novembrovému
+ # riadku Infostatu (zber 2.–6. 11. 2026): Smer +1,5 (17,4 -> 18,9) · Slovensko +1,0
+ # (8,9 -> 9,9) · Hlas 0,0 (9,5) · Republika -0,8 (9,7 -> 8,9) · SaS +0,3 (8,6 -> 8,9) ·
+ # KDH 0,0 (8,1) · Aliancia +0,2 (4,6 -> 4,8) · SNS +0,7 (2,0 -> 2,7) · Sme rodina -0,8
+ # (2,9 -> 2,1) · Právo na pravdu +0,1 (2,2 -> 2,3) — všetko malé a konzistentné.
+ # psdem 21,2 oproti dopočítaným 24,7 v novembri je prechod z dopočtu na meranú koalíciu,
+ # nie reálny prepad.
+ # Deklarovaná účasť 67,9 % (34,0 určite + 33,9 pravdepodobne) -> TURNOUT_INFOSTAT.
+ # Právo na pravdu 2,3 ide cez PRAVDA; Taraba – Rozvoj Slovenska 1,2 -> oth.
+ dict(agency="Infostat", d1=D("2026-12-07"), d2=D("2026-12-11"), sample="1,007", typ="poll",
+      vals=dict(psdem=21.2, smer=18.9, olano=9.9, hlas=9.5, rep=8.9, sas=8.9, kdh=8.1,
+                ali=4.8, sns=2.7, sr=2.1, lsns=1.3)),
+ # SANEP december 2026 — prieskum pre ta3 (zber 11.–17. 12. 2026, CAWI, n = 2 300, 18+,
+ # štat. odchýlka +/- 1,5 %). Zdroje: ta3.com (článok 1089279, publ. 21. 12. 2026) a
+ # pravda.sk (článok 2101659) — obe uvádzajú zhodné hodnoty pri všetkých 12 položkách.
+ # PRVÝ MERANÝ psdem pri SANEP-e: koalícia je v prieskume jeden subjekt (21,3),
+ # ps/dem ostávajú prázdne.
+ # Kontrola 1: menované strany sčitajú 96,6 % — v norme (model rozhodnutých, 71,4 %
+ # rozhodnutých, 11,3 % nerozhodnutých, 17,3 % by nešlo voliť).
+ # Kontrola 2: proti novembrovému riadku SANEP (zber 16.–20. 11. 2026): Smer +0,2
+ # (18,3 -> 18,5) · Republika +0,5 (11,9 -> 12,4) · Slovensko +0,7 (9,1 -> 9,8) ·
+ # SaS +0,5 (7,6 -> 8,1) · Hlas +0,7 (7,3 -> 8,0) · KDH -0,2 (6,1 -> 5,9) ·
+ # Aliancia +0,1 (3,7 -> 3,8) · Sme rodina -0,3 (3,2 -> 2,9) · SNS -0,1 (2,8 -> 2,7) ·
+ # KÚ +0,1 (1,0 -> 1,1) · Právo na pravdu +0,2 (1,9 -> 2,1) — drobné posuny.
+ # psdem 21,3 oproti dopočítaným 23,0 sedí s titulkom „spojenie PS s Demokratmi zatiaľ
+ # celkom nefunguje".
+ dict(agency="SANEP", d1=D("2026-12-11"), d2=D("2026-12-17"), sample="2,300", typ="poll",
+      vals=dict(psdem=21.3, smer=18.5, rep=12.4, olano=9.8, sas=8.1, hlas=8.0, kdh=5.9,
+                ali=3.8, sr=2.9, sns=2.7, ku=1.1)),
 ]
 
 
@@ -927,7 +964,8 @@ TURNOUT_INFOSTAT = {"2025-11":68.6, "2026-01":66.4, "2026-03":68.0,
                     "2026-08":65.2,  # PDF 8/2026: 65,2 % (31,1 určite + 34,1 pravdepodobne)
                     "2026-09":66.4,  # PDF 9/2026: 66,4 % (31,8 určite + 34,6 pravdepodobne)
                     "2026-10":66.1,  # PDF 10/2026: 66,1 % (31,6 určite + 34,5 pravdepodobne)
-                    "2026-11":68.8}  # PDF 11/2026: 68,8 % (33,3 určite + 35,5 pravdepodobne)
+                    "2026-11":68.8,  # PDF 11/2026: 68,8 % (33,3 určite + 35,5 pravdepodobne)
+                    "2026-12":67.9}  # PDF 12/2026: 67,9 % (34,0 určite + 33,9 pravdepodobne)
 
 # Skutočná účasť vo voľbách (ŠÚ SR)
 TURNOUT_ELECTION = {"2016-03-05":59.82, "2020-02-29":65.80, "2023-09-30":68.51}
@@ -969,6 +1007,7 @@ PRAVDA = {
  ("SCIO","2026-07-13"):2.97, ("SCIO","2026-09-03"):3.95, ("SCIO","2026-09-30"):2.90,
  ("SCIO","2026-11-24"):3.05,
  ("AKO","2026-11-28"):2.0,
+ ("Infostat","2026-12-11"):2.3, ("SANEP","2026-12-17"):2.1,
 }
 
 def apply_pravda(recs):
@@ -1033,7 +1072,7 @@ PARTY_META = {
  "oth":  ("Iné", "#c8c8c8"),
 }
 
-VERZIA = "2026-12-09.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
+VERZIA = "2026-12-21.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
 
 
 # ---------------- Koalícia PS + Demokrati ----------------
