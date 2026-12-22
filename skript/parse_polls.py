@@ -786,6 +786,19 @@ EXTRA = [
  dict(agency="SANEP", d1=D("2026-12-11"), d2=D("2026-12-17"), sample="2,300", typ="poll",
       vals=dict(psdem=21.3, smer=18.5, rep=12.4, olano=9.8, sas=8.1, hlas=8.0, kdh=5.9,
                 ali=3.8, sr=2.9, sns=2.7, ku=1.1)),
+ # AKO december 2026 — tlacova sprava ag.AKO_VOLEBNE-PREF-DECEMBER-2026-tlacova-sprava-FINAL_.pdf
+ # (ako.sk, /wp-content/uploads/2026/12/), zber 11.-17. 12. 2026 telefonicky, n = 1 000.
+ # Koalicia PS a Demokrati merana ako jeden subjekt (24,0) -> psdem, ps/dem prazdne.
+ # Kontrola 1: menovane strany vratane Prava na pravdu scitaju 99,1 %; zvysok 0,9 % =
+ # Strana vidieka 0,4 + Pcolinsky - Bratia Slovenska 0,3 + KSS 0,2 -> oth (dopocet).
+ # Kontrola 2 (porovnavaci stlpec s novembrom v PDF proti datasetu, zber 18.-28. 11. 2026):
+ # PS+Dem 24,2 · Smer 17,2 · Republika 10,7 · Slovensko 8,7 · SaS 8,4 · Hlas 8,1 ·
+ # KDH 7,9 · Madarska aliancia 3,6 · SNS 4,4 · Pravo na pravdu 2,0 · Sme rodina 3,1 ·
+ # Pcolinsky 0,3 · LSNS 0,5 — vsetkych 13 hodnot sedi s datasetom presne.
+ # Krizova kontrola mandatov: 42+30+17+17+16+14+14 = 150; psdem 24,0/85,8*150 = 42,0 ✓.
+ dict(agency="AKO", d1=D("2026-12-11"), d2=D("2026-12-17"), sample="1,000", typ="poll",
+      vals=dict(psdem=24.0, smer=16.8, rep=10.0, olano=9.6, sas=8.9, hlas=8.3, kdh=8.2,
+                ali=4.7, sns=4.5, sr=1.5, lsns=0.1)),
 ]
 
 
@@ -917,6 +930,7 @@ TURNOUT_AKO = {
  "2026-09-21": dict(nerozhodnuti=14.6, nesli_by=11.1, odmietli=1.3),
  "2026-10-28": dict(nerozhodnuti=19.1, nesli_by=9.1,  odmietli=5.0),
  "2026-11-28": dict(nerozhodnuti=16.9, nesli_by=10.8, odmietli=3.0),
+ "2026-12-17": dict(nerozhodnuti=20.3, nesli_by=12.4, odmietli=3.4),
 }
 
 # NMS — deklarovaná volebná účasť, kľúč = rok-mesiac konca zberu
@@ -1008,6 +1022,7 @@ PRAVDA = {
  ("SCIO","2026-11-24"):3.05,
  ("AKO","2026-11-28"):2.0,
  ("Infostat","2026-12-11"):2.3, ("SANEP","2026-12-17"):2.1,
+ ("AKO","2026-12-17"):2.5,
 }
 
 def apply_pravda(recs):
@@ -1072,7 +1087,7 @@ PARTY_META = {
  "oth":  ("Iné", "#c8c8c8"),
 }
 
-VERZIA = "2026-12-21.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
+VERZIA = "2026-12-22.1"   # meniť pri každej zmene dát; zapisuje sa do JSON aj do index.html
 
 
 # ---------------- Koalícia PS + Demokrati ----------------
